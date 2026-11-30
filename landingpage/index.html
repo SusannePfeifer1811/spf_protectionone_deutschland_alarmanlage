@@ -150,6 +150,10 @@ td.no{color:var(--mute)}
 .logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px 40px;margin-top:12px}
 .logos img{height:32px;width:auto;filter:grayscale(1);opacity:.8}
 @media(max-width:760px){.refs{grid-template-columns:minmax(0,1fr)}.seals img{height:48px}}
+.nslimg{position:relative;margin:30px 0 0;border-radius:8px;overflow:hidden}
+.nslimg img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 55%}
+.nslimg figcaption{position:absolute;left:16px;bottom:16px;max-width:460px;text-align:left;background:rgba(255,255,255,.95);font-size:16px;padding:12px 16px;border-radius:4px;border-left:4px solid var(--red);line-height:1.35}
+@media(max-width:700px){.nslimg img{aspect-ratio:4/3}.nslimg figcaption{position:static;max-width:none;border-radius:0}}
 /* FAQ */
 .faq{max-width:860px;margin:0 auto}
 details{border-bottom:1px solid var(--line);padding:16px 0}
@@ -295,8 +299,8 @@ footer a{color:#fff;margin-right:16px}
     <p class="lead-txt">Eine klassische Alarmanlage meldet einen Einbruch. Unsere fernüberwachte Alarmanlage stoppt ihn, meist bevor nennenswerter Schaden entsteht.</p>
     <div class="steps">
       <article><img src="assets/img/po-kamera.jpg" alt="Überwachungskamera an einer Fassade" width="1600" height="1066" loading="lazy" style="object-position:30% 50%"><div><h3>Alarm</h3><p>Ein Täter löst beim Zutrittsversuch die unauffällig platzierte Sicherheitstechnik aus.</p></div></article>
-      <article><img src="assets/img/nsl-live.jpg" alt="Mitarbeiter der Notrufzentrale prüft den Alarm am Bildschirm" width="543" height="362" loading="lazy"><div><h3>Prüfung in Sekunden</h3><p>Der Alarm geht sofort an unsere rund um die Uhr besetzte Notrufzentrale.</p></div></article>
-      <article><img src="assets/img/nsl-ansprache.jpg" alt="Mitarbeiter spricht den Täter live über das Mikrofon an" width="543" height="362" loading="lazy"><div><h3>Live-Ansprache</h3><p>Wir sprechen den Täter direkt an und fragen das Kennwort ab. Ohne Kennwort startet die Interventionskette, z. B. die Polizei.</p></div></article>
+      <article><img src="assets/img/po-leitstelle.jpg" alt="Notrufzentrale von Protection One mit Videowand und mehreren besetzten Arbeitsplätzen" width="1600" height="1066" loading="lazy" style="object-position:60% 40%"><div><h3>Prüfung in Sekunden</h3><p>Der Alarm geht sofort an unsere rund um die Uhr besetzte Notrufzentrale.</p></div></article>
+      <article><img src="assets/img/po-leitstelle-mitarbeiter.jpg" alt="Mitarbeiter der Notrufzentrale mit Headset prüft Kamerabilder am Bildschirm" width="1600" height="1066" loading="lazy" style="object-position:35% 40%"><div><h3>Live-Ansprache</h3><p>Wir sprechen den Täter direkt an und fragen das Kennwort ab. Ohne Kennwort startet die Interventionskette, z. B. die Polizei.</p></div></article>
       <article><img src="assets/img/po-kundin.jpg" alt="Zufriedene Unternehmerin mit Smartphone vor ihrem Geschäftsgebäude" width="1600" height="1066" loading="lazy" style="object-position:50% 25%"><div><h3>Schaden verhindert</h3><p>Der Täter flüchtet in der Regel sofort. Ihr Betrieb läuft am nächsten Morgen weiter.</p></div></article>
     </div>
   </div>
@@ -354,6 +358,7 @@ footer a{color:#fff;margin-right:16px}
   <div class="wrap" style="text-align:center">
     <h2>Geprüfte Qualität, der Sie vertrauen können</h2>
     <p class="lead-txt" style="margin-inline:auto">Unabhängige Institute auditieren regelmäßig unsere Schadenverhinderungsquote, unsere Notrufzentrale und uns als Fachbetrieb für Sicherheitsanlagen.</p>
+    <figure class="nslimg"><img src="assets/img/po-leitstelle.jpg" alt="Mitarbeiterinnen und Mitarbeiter in der firmeneigenen Notrufzentrale von Protection One" width="1600" height="1066" loading="lazy"><figcaption><b>Unsere firmeneigene Notrufzentrale:</b> rund um die Uhr besetzt, zertifiziert und regelmäßig auditiert.</figcaption></figure>
     <div class="seals">
       <img src="assets/img/siegel-svq.png" alt="Siegel Schadenverhinderungsquote" loading="lazy">
       <img src="assets/img/siegel-bhe.jpg" alt="BHE Fachbetrieb" loading="lazy">
