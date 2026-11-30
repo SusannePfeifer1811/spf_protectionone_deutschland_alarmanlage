@@ -1,32 +1,27 @@
-# Landingpage „Alarmanlage ab 99 €“ (PMax)
+# Landingpage „Alarmanlage ab 99 €“ (PMax, B2B)
 
 Ersetzt: https://www.protectionone.de/alarmanlage-in-ihrer-region/
 
 ## Inhalt
-- `index.html`: eigenständige Seite (HTML/CSS/JS, keine Abhängigkeiten außer Google Font „Barlow“ als Ersatz für die CI-Schrift urw-din).
-- `assets/img/`: ausschließlich vorhandene Original-Fotos, Siegel und Logos von protectionone.de, keine KI-Bilder.
+- `index.html`: eigenständige Seite (HTML/CSS/JS).
+- `assets/img/`: nur echte Fotos (Fotoshooting Protection One sowie Bestandsbilder von protectionone.de), Logo als SVG aus der Original-.ai-Datei, Siegel und Kundenlogos. Keine KI-Bilder.
+- `assets/fonts/`: Titillium Bold/Black (Hausschrift laut CD-Manual). Regular/Semibold kommen über „Titillium Web“ (Google Fonts); im Live-Betrieb gern durch die lokal gehosteten Titillium-Dateien ersetzen (DSGVO).
 
-## Aufbau (conversion-optimiert)
-1. Hero: Angebot 99 € netto (117,81 € brutto), Zielgruppe, 4 USPs und der **Lead-Generator direkt above the fold**.
-2. Kennzahlen (98,3 % SVQ, 24/7 NSL, 25+ Jahre, Securitas).
-3. „Für wen gilt das 99-€-Paket?“ (Privat / Gewerbe < 199 m² / größere Objekte).
-4. Leistungsumfang, 5. Ablauf Live-Einbruchschutz, 6. Vergleich, 7. PKS-Fakten, 8. Siegel und Referenzen, 9. FAQ, 10. Abschluss-CTA.
-- Sticky CTA-Leiste auf Mobilgeräten (Anrufen / Angebot sichern).
+## CI (CD-Manual)
+Primärblau #11568C (Headlines, Flächen), Rot #DD012D (Preis, CTA), Grau #767A7D. Hell-freundliche Bildwelt mit Blau-Schwerpunkt, keine gestellt wirkenden Motive.
 
-## Lead-Generator
-Privat: Kundentyp → Objektart → Zeitpunkt → PLZ → Kontakt (5 Schritte)
-Gewerbe: zusätzlich Fläche (unter 100 / 100–198 / ab 199 m² / weiß nicht) mit Hinweis auf 99-€-Eignung (6 Schritte).
-Auswahlkarten springen automatisch weiter. Mitgeschickt werden `gclid`/`gbraid`/`wbraid` und UTM-Parameter.
+## Ansprache und Preis
+- Rein B2B, Privathaushalte werden nur mitgenommen.
+- Preis überall: „ab 99 € zzgl. MwSt.“, Fläche: „bis 199 m²“.
+- Keine Vertragsdetails, Verweis auf das individuelle Angebot.
 
-### Anbindung
-`<form id="leadForm" data-endpoint="">` → URL des CRM-/WordPress-Endpunkts eintragen (POST, JSON). Ohne Endpunkt läuft die Seite im Demo-Modus.
+## Aufbau
+1. Hero: Headline, Preisschild, 4 USPs, Angebots-Check (Gewerbe bis 199 m² / über 199 m² / Privat) und Foto Installation.
+2. Kennzahlen, 3. Zielgruppen-Karten, 4. Leistungen, 5. Ablauf Live-Einbruchschutz, 6. Risiken für Unternehmen, 7. Vergleich, 8. Beratung vor Ort, 9. Siegel/Referenzen/Kundenlogos, 10. FAQ, 11. Abschluss-CTA.
+- Sticky CTA-Leiste auf Mobilgeräten.
 
-### Tracking (dataLayer für GTM)
-- `lp_start`, `lp_step_complete` (lp_step, lp_step_name), `lp_cta_click` (cta)
-- `generate_lead` → als Google-Ads-Conversion für PMax verwenden; enthält `user_data` (E-Mail, Telefon) für Enhanced Conversions und `angebot_99` (true/false) für wertbasiertes Bieten.
-
-## Vor dem Livegang zu klären
-- Rechtliche Prüfung der Preisangabe: Bei Privatkunden verlangt die PAngV den Bruttopreis. Er steht deshalb überall direkt neben dem Nettopreis.
-- Vertragslaufzeit, einmalige Kosten und genauer Paketinhalt für die Fußnote ¹.
-- Datenschutztext und Einwilligung im Formular, Consent-Banner (Borlabs) und GTM-Container einbinden.
-- Abgrenzung „weniger als 199 m²“ bestätigen.
+## Lead-Generator und Tracking
+- Alle Angebots-CTAs verlinken auf den bestehenden WordPress-Lead-Generator: https://www.protectionone.de/angebot-einholen/
+- `gclid`, `gbraid`, `wbraid` und `utm_*` werden automatisch an diese Links angehängt.
+- dataLayer-Events: `lp_cta_leadgenerator` (cta = Position des Buttons), `lp_cta_click` (Telefon, Referenzen).
+- Die Conversion (`generate_lead`) fällt weiterhin auf der Danke-Seite des WordPress-Lead-Generators an.
