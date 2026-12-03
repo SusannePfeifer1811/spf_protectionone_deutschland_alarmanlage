@@ -60,7 +60,9 @@ header .logo{height:44px;width:auto}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
 .eyebrow{display:inline-block;font-weight:600;color:var(--blue);background:#fff;border:1px solid var(--line);border-radius:30px;padding:4px 14px;font-size:15px;margin-bottom:16px}
 .price{display:inline-flex;flex-direction:column;gap:2px;margin:4px 0 22px;padding:12px 20px 12px 18px;background:#fff;border-left:4px solid var(--blue);border-radius:0 6px 6px 0}
-.price .lbl{font-size:15px;font-weight:600;color:var(--grey)}
+.price .lbl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:15px;font-weight:600;color:var(--grey)}
+.until{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:600;color:var(--red);border:1px solid #f3b3c0;background:#fff6f8;border-radius:30px;padding:1px 10px 1px 8px;white-space:nowrap}
+.final .until{color:#fff;border-color:rgba(255,255,255,.5);background:transparent;margin-bottom:12px}
 .price .amt{font-size:clamp(24px,2.4vw,30px);font-weight:700;color:var(--blue);line-height:1.2}
 .price .amt small{font-size:17px;font-weight:600;color:var(--ink)}
 .price .cond{font-size:15px;color:var(--mute);line-height:1.4}
@@ -195,7 +197,7 @@ footer a{color:#fff;margin-right:16px}
       <span class="eyebrow">Für Büro, Laden, Praxis und Werkstatt</span>
       <h1>Alarmanlage mit 24h-Fernüberwachung für Ihr Unternehmen</h1>
       <div class="price">
-        <span class="lbl">Profi-Sicherheits-Paket</span>
+        <span class="lbl">Profi-Sicherheits-Paket <span class="until"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Aktionsangebot bis 31.03.2027</span></span>
         <span class="amt">ab 99 € <small>monatlich zzgl. MwSt.</small></span>
         <span class="cond">für Gewerbeflächen bis 199 m²<sup>1</sup></span>
       </div>
@@ -386,7 +388,7 @@ footer a{color:#fff;margin-right:16px}
 <section class="band soft" id="faq">
   <div class="faq">
     <h2>Häufige Fragen</h2>
-    <details open><summary>Was kostet die Alarmanlage?</summary><p>Das Profi-Sicherheits-Paket gibt es ab 99 € zzgl. MwSt. im Monat. Enthalten sind Beratung, Technik, Installation, Service, Wartung und die 24h-Fernüberwachung. Ihren genauen Preis erhalten Sie in Ihrem persönlichen, auf Ihr Unternehmen zugeschnittenen Angebot.</p></details>
+    <details open><summary>Was kostet die Alarmanlage?</summary><p>Das Profi-Sicherheits-Paket gibt es ab 99 € zzgl. MwSt. im Monat. Enthalten sind Beratung, Technik, Installation, Service, Wartung und die 24h-Fernüberwachung. Ihren genauen Preis erhalten Sie in Ihrem persönlichen, auf Ihr Unternehmen zugeschnittenen Angebot. Das Aktionsangebot gilt bis zum 31.03.2027.</p></details>
     <details><summary>Für welche Objekte gilt das Angebot ab 99 €?</summary><p>Für Gewerbeobjekte mit einer zu überwachenden Fläche bis 199 m², zum Beispiel Büros, Praxen, Läden oder Werkstätten. Auch Privathaushalte können das Paket nutzen. Für größere Objekte erstellen wir ein individuelles Konzept.</p></details>
     <details><summary>Muss ich die Technik kaufen?</summary><p>Nein. Mit unserem Abo-Modell entstehen keine Investitionskosten. Sie zahlen einen festen monatlichen Paketpreis.</p></details>
     <details><summary>Was passiert, wenn ein Alarm ausgelöst wird?</summary><p>Unser firmeneigener Leitstellenverbund prüft den Alarm in Sekunden, schaltet sich live auf und spricht den Eindringling an. Ohne Legitimation startet die vereinbarte Interventionskette, z. B. Alarmierung der Polizei.</p></details>
@@ -398,8 +400,9 @@ footer a{color:#fff;margin-right:16px}
 <section class="band blue final">
   <div class="wrap">
     <div>
+      <span class="until"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Aktionsangebot bis 31.03.2027</span>
       <h2>Schützen Sie Ihr Unternehmen ab 99 € im Monat</h2>
-      <p>Zzgl. MwSt., für Gewerbeflächen bis 199 m². Kostenlos und unverbindlich in 3 Minuten anfragen.</p>
+      <p>Zzgl. MwSt., für Gewerbeflächen bis 199 m². Sichern Sie sich das Angebot bis zum 31.03.2027: kostenlos und unverbindlich in 3 Minuten anfragen.</p>
     </div>
     <div class="ctas">
       <a class="btn" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="final">Jetzt Angebot einholen</a>
@@ -410,7 +413,7 @@ footer a{color:#fff;margin-right:16px}
 
 <section class="band" style="padding-block:28px">
   <div class="wrap fn">
-    ¹ Monatlicher Paketpreis ab 99 € zzgl. gesetzlicher MwSt. Gilt für Gewerbeobjekte mit einer zu überwachenden Fläche bis 199 m² sowie für Privathaushalte. Preis und Leistungsumfang ergeben sich aus dem individuellen, persönlich auf Sie zugeschnittenen Angebot.<br>
+    ¹ Aktionsangebot gültig bis 31.03.2027. Monatlicher Paketpreis ab 99 € zzgl. gesetzlicher MwSt. Gilt für Gewerbeobjekte mit einer zu überwachenden Fläche bis 199 m² sowie für Privathaushalte. Preis und Leistungsumfang ergeben sich aus dem individuellen, persönlich auf Sie zugeschnittenen Angebot.<br>
     ² Auditierung durch die DQS (Deutsche Gesellschaft zur Zertifizierung von Managementsystemen).<br>
     ³ Erfahrung aus 30 Jahren Sicherheitslösungen.
   </div>

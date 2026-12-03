@@ -30,6 +30,7 @@ Quelle: Kundenfeedback zur 99-€-Landingpage (Dezember 2026). Begriffe immer ex
 ## Preis und Angebot (99-€-Paket)
 
 - Preis immer: **ab 99 € zzgl. MwSt.** (monatlich), keine Bruttoangabe.
+- Befristung: **Aktionsangebot bis 31.03.2027** (Datumsformat TT.MM.JJJJ). Dezent, aber sichtbar kommunizieren (kleines Label am Preis, Abschluss-CTA, Fußnote, FAQ), keine Countdown- oder Druck-Elemente.
 - Zielgruppe: Gewerbe mit einer zu überwachenden Fläche **bis 199 m²**; Privathaushalte nur nachrangig.
 - Ansprache rein B2B.
 - Keine Vertragsdetails nennen, immer auf das individuelle, persönlich zugeschnittene Angebot verweisen.
