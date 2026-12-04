@@ -49,3 +49,18 @@ Port 222 gilt für Hetzner Webhosting, beim Cloud Server Port 22 (Standard).
 
 ### Automatisches Deployment (GitHub Actions)
 `.github/workflows/deploy-hetzner.yml` lädt die Seite bei jedem Push auf `main` hoch, sobald im Repository diese Secrets hinterlegt sind: `HETZNER_SSH_KEY`, `HETZNER_HOST`, `HETZNER_USER`, `HETZNER_PATH` (optional die Variable `HETZNER_PORT`). Ohne Secrets wird der Schritt übersprungen.
+
+## Cookie-Banner und Tracking (GA4, Meta)
+
+Der Cookie-Banner ist in `index.html` eingebaut, ohne externen Anbieter.
+
+- **Consent Mode v2:** Standard ist „denied“ für `analytics_storage`, `ad_storage`, `ad_user_data` und `ad_personalization`. Nach der Auswahl folgt `gtag('consent','update', …)`.
+- **Kategorien:** Notwendig (immer aktiv), Statistik (GA4), Marketing (Meta-Pixel, Google Ads).
+- **Speicherung:** `localStorage` unter `po_consent_v1`, gültig 12 Monate. Danach erscheint der Banner erneut. Über „Cookie-Einstellungen“ im Seitenfuß lässt sich die Auswahl jederzeit ändern.
+- **GTM einbinden:** Im Head `window.PO_GTM_ID = 'GTM-XXXXXXX'` eintragen. Solange der Wert leer ist, wird kein Tracking geladen.
+- **dataLayer-Event `consent_update`** mit `consent_statistics` (true/false), `consent_marketing` (true/false) und `consent_source` (`banner` oder `stored`).
+
+Einrichtung im GTM:
+- GA4-Tag mit der integrierten Einwilligungsprüfung (Consent Mode) auslösen.
+- Meta-Pixel nur auslösen, wenn `consent_marketing` = true ist (Trigger auf `consent_update`).
+- CTA-Klicks: Events `lp_cta_leadgenerator` und `lp_cta_click` mit dem Parameter `cta` an GA4 und an Meta (Custom Event) senden, Meta nur bei Marketing-Einwilligung.

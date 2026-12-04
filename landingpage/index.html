@@ -7,6 +7,30 @@
 <title>Alarmanlage ab 99 €</title>
 <meta name="description" content="Alarmanlage mit 24h-Fernüberwachung und Live-Täteransprache für Ihr Unternehmen – ab 99 € zzgl. MwSt. im Monat für Gewerbeflächen bis 199 m². Ohne Investitionskosten. Jetzt Angebot einholen.">
 <meta name="robots" content="noindex, follow">
+<script>
+/* Consent Mode v2: Standard = alles abgelehnt, bis eine Einwilligung vorliegt */
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500 });
+window.PO_CONSENT_KEY = 'po_consent_v1';
+window.PO_CONSENT_MAX_AGE = 365 * 24 * 3600 * 1000;
+(function () {
+  try {
+    var c = JSON.parse(localStorage.getItem(window.PO_CONSENT_KEY) || 'null');
+    if (c && Date.now() - c.ts < window.PO_CONSENT_MAX_AGE) {
+      gtag('consent', 'update', { analytics_storage: c.statistics ? 'granted' : 'denied', ad_storage: c.marketing ? 'granted' : 'denied', ad_user_data: c.marketing ? 'granted' : 'denied', ad_personalization: c.marketing ? 'granted' : 'denied' });
+      dataLayer.push({ event: 'consent_update', consent_statistics: !!c.statistics, consent_marketing: !!c.marketing, consent_source: 'stored' });
+    }
+  } catch (e) {}
+})();
+/* Google Tag Manager: Container-ID eintragen (z. B. 'GTM-ABC1234'). Leer = kein Tracking wird geladen. */
+window.PO_GTM_ID = '';
+if (window.PO_GTM_ID) {
+  dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+  var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtm.js?id=' + window.PO_GTM_ID;
+  document.head.appendChild(g);
+}
+</script>
 <link rel="preload" href="assets/fonts/TitilliumWeb-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/TitilliumWeb-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -155,6 +179,26 @@ td.no{color:var(--mute)}
 .nslimg img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 55%}
 .nslimg figcaption{position:absolute;left:16px;bottom:16px;max-width:460px;text-align:left;background:rgba(255,255,255,.95);font-size:16px;padding:12px 16px;border-radius:4px;border-left:4px solid var(--red);line-height:1.35}
 @media(max-width:700px){.nslimg img{aspect-ratio:4/3}.nslimg figcaption{position:static;max-width:none;border-radius:0}}
+/* Cookie-Banner */
+.cc{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:0 max(16px,env(safe-area-inset-left,0px)) calc(16px + env(safe-area-inset-bottom,0px))}
+.cc-box{max-width:760px;margin:0 auto;background:#fff;border-radius:8px;border-top:5px solid var(--blue);box-shadow:0 10px 40px rgba(11,63,104,.3);padding:22px 24px;max-height:calc(100svh - 32px);overflow:auto}
+.cc-box h2{font-size:22px;margin-bottom:8px}
+.cc-box p{font-size:15px;color:var(--mute);margin-bottom:14px;line-height:1.5}
+.cc-cats{display:grid;gap:10px;margin:0 0 16px}
+.cc[hidden],.cc-cats[hidden]{display:none}
+.cc-cat{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:15px;line-height:1.4;cursor:pointer}
+.cc-cat input{width:20px;height:20px;margin-top:1px;flex:none;accent-color:var(--blue)}
+.cc-cat b{display:block;color:var(--ink)}
+.cc-cat small{color:var(--mute);font-size:14px}
+.cc-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cc-btns button{min-height:48px;border-radius:4px;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer;border:2px solid var(--blue);background:#fff;color:var(--blue);padding:8px 12px}
+.cc-btns button.pri{background:var(--blue);color:#fff}
+.cc-btns button:focus-visible{outline:3px solid #9cc3e3;outline-offset:2px}
+.cc-links{font-size:14px;margin:12px 0 0}
+.cc-links a{margin-right:14px}
+.cc-open{background:none;border:0;padding:0;color:#fff;text-decoration:underline;font:inherit;cursor:pointer}
+body.cc-on .mbar{display:none}
+@media(max-width:600px){.cc-btns{grid-template-columns:minmax(0,1fr)}.cc-box{padding:18px 16px}}
 /* FAQ */
 .faq{max-width:860px;margin:0 auto}
 details{border-bottom:1px solid var(--line);padding:16px 0}
@@ -186,7 +230,7 @@ footer a{color:#fff;margin-right:16px}
     <img class="logo" src="assets/img/logo.svg" alt="Protection One – Alles sicher! A Securitas company" width="1702" height="269">
     <div class="hcall">
       <a class="tel" href="tel:+498002340005" data-cta="header-tel"><small>Kostenlose Beratung</small><b class="nw">0800 23 40 005</b><small>Mo–Fr 8–17 Uhr</small></a>
-      <a class="btn" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="header">Angebot einholen</a>
+      <a class="btn" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="header" target="_blank" rel="noopener">Angebot einholen</a>
     </div>
   </div>
 </header>
@@ -214,17 +258,17 @@ footer a{color:#fff;margin-right:16px}
       <h2>Ihr Angebot in 3 Minuten</h2>
       <p>Wählen Sie Ihr Objekt und starten Sie den kostenlosen Angebots-Check.</p>
       <div class="choices">
-        <a class="choice main" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="check-gewerbe-199">
+        <a class="choice main" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="check-gewerbe-199" target="_blank" rel="noopener">
           <img src="assets/img/icon-gewerbe.svg" alt="" width="48" height="48">
           <span><b>Gewerbe bis 199 m² <span class="pill">ab 99 €</span></b><small>Büro, Laden, Praxis, Gastronomie, Werkstatt</small></span>
           <span class="go" aria-hidden="true">›</span>
         </a>
-        <a class="choice" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="check-gewerbe-gross">
+        <a class="choice" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="check-gewerbe-gross" target="_blank" rel="noopener">
           <img src="assets/img/icon-gewerbe.svg" alt="" width="48" height="48">
           <span><b>Gewerbe über 199 m²</b><small>Individuelles Sicherheitskonzept</small></span>
           <span class="go" aria-hidden="true">›</span>
         </a>
-        <a class="choice" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="check-privat">
+        <a class="choice" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="check-privat" target="_blank" rel="noopener">
           <img src="assets/img/icon-privat.svg" alt="" width="48" height="48">
           <span><b>Privathaushalt</b><small>Haus oder Wohnung</small></span>
           <span class="go" aria-hidden="true">›</span>
@@ -258,19 +302,19 @@ footer a{color:#fff;margin-right:16px}
         <span class="lbl">ab 99 € zzgl. MwSt.</span>
         <h3>Gewerbe bis 199 m²</h3>
         <ul><li>Büros, Kanzleien und Arztpraxen</li><li>Läden und Einzelhandel</li><li>Gastronomie, Werkstätten, kleine Lager</li></ul>
-        <a class="btn" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="fit-gewerbe">Angebot einholen</a>
+        <a class="btn" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="fit-gewerbe" target="_blank" rel="noopener">Angebot einholen</a>
       </div>
       <div class="card">
         <span class="lbl grey">Individuelles Angebot</span>
         <h3>Größere Objekte</h3>
         <ul><li>Flächen über 199 m²</li><li>Außengelände und Freiflächen</li><li>Mehrere Standorte</li></ul>
-        <a class="btn line" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="fit-gross">Konzept anfragen</a>
+        <a class="btn line" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="fit-gross" target="_blank" rel="noopener">Konzept anfragen</a>
       </div>
       <div class="card">
         <span class="lbl">ab 99 € zzgl. MwSt.</span>
         <h3>Privathaushalte</h3>
         <ul><li>Einfamilien-, Doppel- und Reihenhäuser</li><li>Wohnungen</li><li>Schutz auch im Urlaub</li></ul>
-        <a class="btn line" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="fit-privat">Angebot einholen</a>
+        <a class="btn line" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="fit-privat" target="_blank" rel="noopener">Angebot einholen</a>
       </div>
     </div>
   </div>
@@ -289,7 +333,7 @@ footer a{color:#fff;margin-right:16px}
         <div><h3>Live-Täteransprache</h3><p>Wir sprechen Eindringlinge direkt über Lautsprecher an</p></div>
         <div><h3>Interventionskette</h3><p>Bei Bedarf alarmieren wir sofort die Polizei</p></div>
       </div>
-      <a class="btn" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="leistungen">Jetzt Paket ab 99 € anfragen</a>
+      <a class="btn" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="leistungen" target="_blank" rel="noopener">Jetzt Paket ab 99 € anfragen</a>
     </div>
     <img class="ph" src="assets/img/po-kamera.jpg" alt="Weiße Überwachungskamera an einer blau-grauen Bürofassade" width="1600" height="1066" loading="lazy">
   </div>
@@ -317,7 +361,7 @@ footer a{color:#fff;margin-right:16px}
       <div><h3>Betriebsausfall</h3><p>Aufräumen, Polizei und Versicherung: Ausfallzeiten stören Ihre Abläufe und Ihre Kunden.</p></div>
       <div><h3>Geringe Aufklärung</h3><p>Nur ein Bruchteil der Einbrüche wird aufgeklärt. Besser ist, der Schaden entsteht gar nicht erst.</p></div>
     </div>
-    <p style="margin:28px 0 0"><a class="btn" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="risiko">Jetzt Schutz ab 99 € anfragen</a></p>
+    <p style="margin:28px 0 0"><a class="btn" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="risiko" target="_blank" rel="noopener">Jetzt Schutz ab 99 € anfragen</a></p>
   </div>
 </section>
 
@@ -351,7 +395,7 @@ footer a{color:#fff;margin-right:16px}
         <li><b>Individuelles Angebot</b>, auf Ihr Unternehmen zugeschnitten</li>
         <li><b>Installation</b> durch unsere zertifizierten Techniker</li>
       </ul>
-      <a class="btn" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="beratung">Beratung anfragen</a>
+      <a class="btn" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="beratung" target="_blank" rel="noopener">Beratung anfragen</a>
     </div>
   </div>
 </section>
@@ -371,8 +415,8 @@ footer a{color:#fff;margin-right:16px}
       <img src="assets/img/siegel-bhe-cyber.jpg" alt="BHE Cyber-Security" loading="lazy">
     </div>
     <div class="refs" style="text-align:left">
-      <a href="https://www.protectionone.de/referenzen/" target="_blank" rel="noopener" data-cta="ref-autosalon"><img src="assets/img/ref-autosalon.jpg" alt="Referenzvideo Autosalon am Park" width="670" height="450" loading="lazy"><div><h3>Autosalon am Park</h3><p>Trotz Alarmanlage und Kameras wurde eingebrochen. Danach entschied sich Geschäftsführer Ralf Lennartz für Protection One.</p></div></a>
-      <a href="https://www.protectionone.de/referenzen/" target="_blank" rel="noopener" data-cta="ref-lila"><img src="assets/img/ref-lila.jpg" alt="Referenzvideo Müller – Die lila Logistik AG" width="670" height="450" loading="lazy"><div><h3>Müller – Die lila Logistik AG</h3><p>21 Niederlassungen, große Gelände und Lagerhallen: geschützt mit Sicherheitskonzepten von Protection One.</p></div></a>
+      <a href="https://www.protectionone.de/referenzen/referenzberichte/" target="_blank" rel="noopener" data-cta="ref-autosalon"><img src="assets/img/ref-autosalon.jpg" alt="Referenzvideo Autosalon am Park" width="670" height="450" loading="lazy"><div><h3>Autosalon am Park</h3><p>Trotz Alarmanlage und Kameras wurde eingebrochen. Danach entschied sich Geschäftsführer Ralf Lennartz für Protection One.</p></div></a>
+      <a href="https://www.protectionone.de/referenzen/referenzberichte/" target="_blank" rel="noopener" data-cta="ref-lila"><img src="assets/img/ref-lila.jpg" alt="Referenzvideo Müller – Die lila Logistik AG" width="670" height="450" loading="lazy"><div><h3>Müller – Die lila Logistik AG</h3><p>21 Niederlassungen, große Gelände und Lagerhallen: geschützt mit Sicherheitskonzepten von Protection One.</p></div></a>
     </div>
     <p style="margin:34px 0 0;color:var(--mute);font-size:15px">Diese Unternehmen vertrauen uns bereits</p>
     <div class="logos">
@@ -406,7 +450,7 @@ footer a{color:#fff;margin-right:16px}
       <p>Zzgl. MwSt., für Gewerbeflächen bis 199 m². Sichern Sie sich das Angebot bis zum 31.03.2027: kostenlos und unverbindlich in 3 Minuten anfragen.</p>
     </div>
     <div class="ctas">
-      <a class="btn" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="final">Jetzt Angebot einholen</a>
+      <a class="btn" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="final" target="_blank" rel="noopener">Jetzt Angebot einholen</a>
       <a class="btn line" href="tel:+498002340005" data-cta="final-tel">Kostenlos anrufen: 0800 23 40 005</a>
     </div>
   </div>
@@ -424,13 +468,13 @@ footer a{color:#fff;margin-right:16px}
 <footer>
   <div class="wrap">
     <span>© 2026 Protection One GmbH, A Securitas Company · Rheinpromenade 10, 40789 Monheim am Rhein</span>
-    <span><a href="https://www.protectionone.de/impressum/">Impressum</a><a href="https://www.protectionone.de/datenschutz/">Datenschutz</a><a href="https://www.protectionone.de/agb/">AGB</a></span>
+    <span><a href="https://www.protectionone.de/impressum/" target="_blank" rel="noopener">Impressum</a><a href="https://www.protectionone.de/datenschutz/" target="_blank" rel="noopener">Datenschutz</a><a href="https://www.protectionone.de/agb/" target="_blank" rel="noopener">AGB</a><button type="button" class="cc-open" id="ccOpen">Cookie-Einstellungen</button></span>
   </div>
 </footer>
 
 <div class="mbar" id="mbar">
   <a class="btn line" href="tel:+498002340005" data-cta="mbar-tel">Anrufen</a>
-  <a class="btn" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="mbar">Angebot ab 99 €</a>
+  <a class="btn" href="https://www.protectionone.de/angebot-einholen/" data-lg data-cta="mbar" target="_blank" rel="noopener">Angebot ab 99 €</a>
 </div>
 
 <script>
@@ -459,6 +503,50 @@ footer a{color:#fff;margin-right:16px}
   const bar = document.getElementById('mbar');
   const io = new IntersectionObserver(es => es.forEach(en => bar.classList.toggle('on', !en.isIntersecting)), { threshold: 0 });
   io.observe(document.getElementById('angebot'));
+}
+</script>
+<div class="cc" id="cc" role="dialog" aria-modal="false" aria-labelledby="ccTitle" hidden>
+  <div class="cc-box">
+    <h2 id="ccTitle">Ihre Privatsphäre ist uns wichtig</h2>
+    <p>Wir verwenden Cookies und ähnliche Technologien. Notwendige Cookies sorgen dafür, dass die Seite funktioniert. Mit Ihrer Einwilligung nutzen wir zusätzlich Google Analytics 4 für Statistiken und das Meta-Pixel für Marketing. Sie können Ihre Auswahl jederzeit über „Cookie-Einstellungen“ im Seitenfuß ändern.</p>
+    <div class="cc-cats" id="ccCats" hidden>
+      <label class="cc-cat"><input type="checkbox" checked disabled><span><b>Notwendig</b><small>Speichert Ihre Cookie-Auswahl. Immer aktiv.</small></span></label>
+      <label class="cc-cat"><input type="checkbox" id="ccStat"><span><b>Statistik</b><small>Google Analytics 4 (Google Ireland Ltd.): Auswertung, wie unsere Seite genutzt wird.</small></span></label>
+      <label class="cc-cat"><input type="checkbox" id="ccMkt"><span><b>Marketing</b><small>Meta-Pixel (Meta Platforms Ireland Ltd.) und Google Ads: Messung und Optimierung unserer Anzeigen.</small></span></label>
+    </div>
+    <div class="cc-btns">
+      <button type="button" id="ccDeny">Nur notwendige</button>
+      <button type="button" id="ccMore">Einstellungen</button>
+      <button type="button" class="pri" id="ccAll">Alle akzeptieren</button>
+    </div>
+    <p class="cc-links"><a href="https://www.protectionone.de/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a><a href="https://www.protectionone.de/impressum/" target="_blank" rel="noopener">Impressum</a></p>
+  </div>
+</div>
+
+<script>
+{
+  /* Cookie-Banner: speichert die Auswahl, aktualisiert Consent Mode v2 und meldet sie an GTM (Event consent_update) */
+  const box = document.getElementById('cc'), cats = document.getElementById('ccCats');
+  const stat = document.getElementById('ccStat'), mkt = document.getElementById('ccMkt'), more = document.getElementById('ccMore');
+  const read = () => { try { const c = JSON.parse(localStorage.getItem(window.PO_CONSENT_KEY) || 'null'); return c && Date.now() - c.ts < window.PO_CONSENT_MAX_AGE ? c : null; } catch (e) { return null; } };
+  const show = (detail) => {
+    const c = read();
+    stat.checked = !!(c && c.statistics); mkt.checked = !!(c && c.marketing);
+    cats.hidden = !detail; more.textContent = detail ? 'Auswahl speichern' : 'Einstellungen';
+    box.hidden = false; document.body.classList.add('cc-on');
+  };
+  const save = (statistics, marketing) => {
+    const c = { statistics, marketing, ts: Date.now(), v: 1 };
+    try { localStorage.setItem(window.PO_CONSENT_KEY, JSON.stringify(c)); } catch (e) {}
+    gtag('consent', 'update', { analytics_storage: statistics ? 'granted' : 'denied', ad_storage: marketing ? 'granted' : 'denied', ad_user_data: marketing ? 'granted' : 'denied', ad_personalization: marketing ? 'granted' : 'denied' });
+    window.dataLayer.push({ event: 'consent_update', consent_statistics: statistics, consent_marketing: marketing, consent_source: 'banner' });
+    box.hidden = true; document.body.classList.remove('cc-on');
+  };
+  document.getElementById('ccAll').addEventListener('click', () => save(true, true));
+  document.getElementById('ccDeny').addEventListener('click', () => save(false, false));
+  more.addEventListener('click', () => cats.hidden ? show(true) : save(stat.checked, mkt.checked));
+  document.getElementById('ccOpen').addEventListener('click', () => show(true));
+  if (!read()) show(false);
 }
 </script>
 </body>
