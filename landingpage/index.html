@@ -7,9 +7,8 @@
 <title>Alarmanlage ab 99 €</title>
 <meta name="description" content="Alarmanlage mit 24h-Fernüberwachung und Live-Täteransprache für Ihr Unternehmen – ab 99 € zzgl. MwSt. im Monat für Gewerbeflächen bis 199 m². Ohne Investitionskosten. Jetzt Angebot einholen.">
 <meta name="robots" content="noindex, follow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/TitilliumWeb-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/TitilliumWeb-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* VOICE  Occasion: B2B-Kampagnen-Landingpage, sachlich und vertrauensvoll, nach CD-Manual Protection One
    IDEA   Ein Profi montiert, der Leitstellenverbund wacht: die Dienstleistung, gezeigt mit echten Fotos
@@ -17,8 +16,10 @@
    COLOUR Weiß, Primärblau #11568C (Headlines, Flächen), Rot #DD012D (Preis, CTA), Grau #767A7D, Hellgrau #f2f4f6
    TYPE   Titillium (Hausschrift) Bold/Black + Regular, via Titillium Web als Webfont
    LAYOUT Laptop: Botschaft links, Angebots-Check-Karte rechts, darunter Foto in voller Breite. Phone: Headline, Preis, Check, Foto */
-@font-face{font-family:"Titillium";src:url("assets/fonts/Titillium-Bold.otf") format("opentype");font-weight:700;font-display:swap}
-@font-face{font-family:"Titillium";src:url("assets/fonts/Titillium-Black.otf") format("opentype");font-weight:900;font-display:swap}
+@font-face{font-family:"Titillium Web";src:url("assets/fonts/TitilliumWeb-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Titillium Web";src:url("assets/fonts/TitilliumWeb-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Titillium Web";src:url("assets/fonts/TitilliumWeb-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Titillium Web";src:url("assets/fonts/TitilliumWeb-900.woff2") format("woff2");font-weight:900;font-style:normal;font-display:swap}
 :root{color-scheme:light;--blue:#11568c;--blue-d:#0b3f68;--red:#dd012d;--red-d:#b4001f;--grey:#767a7d;--ink:#1f2a33;--mute:#5a6168;--soft:#f2f4f6;--line:#dde2e6;--ok:#1f8a4c;--bg:#fff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}

@@ -5,7 +5,8 @@ Ersetzt: https://www.protectionone.de/alarmanlage-in-ihrer-region/
 ## Inhalt
 - `index.html`: eigenständige Seite (HTML/CSS/JS).
 - `assets/img/`: nur echte Fotos (Fotoshooting Protection One sowie Bestandsbilder von protectionone.de), Logo als SVG aus der Original-.ai-Datei, Siegel und Kundenlogos. Keine KI-Bilder.
-- `assets/fonts/`: Titillium Bold/Black (Hausschrift laut CD-Manual). Regular/Semibold kommen über „Titillium Web“ (Google Fonts); im Live-Betrieb gern durch die lokal gehosteten Titillium-Dateien ersetzen (DSGVO).
+- `assets/fonts/`: Titillium Web (Hausschrift laut CD-Manual) als selbst gehostete WOFF2-Dateien. Die Seite lädt keine Ressourcen von Drittanbietern (DSGVO).
+- `.htaccess`: Apache-Konfiguration für Hetzner Webhosting (HTTPS-Weiterleitung, Caching, Komprimierung, Sicherheits-Header).
 
 ## CI (CD-Manual)
 Primärblau #11568C (Headlines, Flächen), Rot #DD012D (Preis, CTA), Grau #767A7D. Hell-freundliche Bildwelt mit Blau-Schwerpunkt, keine gestellt wirkenden Motive.
@@ -25,3 +26,26 @@ Primärblau #11568C (Headlines, Flächen), Rot #DD012D (Preis, CTA), Grau #767A7
 - `gclid`, `gbraid`, `wbraid` und `utm_*` werden automatisch an diese Links angehängt.
 - dataLayer-Events: `lp_cta_leadgenerator` (cta = Position des Buttons), `lp_cta_click` (Telefon, Referenzen).
 - Die Conversion (`generate_lead`) fällt weiterhin auf der Danke-Seite des WordPress-Lead-Generators an.
+
+## Hosting auf Hetzner
+
+Die Seite ist rein statisch (HTML, Bilder, Schriften), es gibt keinen Build-Schritt. Hochgeladen wird der Inhalt des Ordners `landingpage/`.
+
+### Variante A: Hetzner Webhosting (Apache)
+1. Domain bzw. Subdomain in der Hetzner-Konsole (konsoleH) anlegen und SSL (Let's Encrypt) aktivieren.
+2. Inhalt von `landingpage/` inklusive `.htaccess` per SFTP oder `deploy/deploy.sh` in den Dokumentenordner der Domain laden.
+3. Die `.htaccess` übernimmt HTTPS-Weiterleitung, Caching und Sicherheits-Header.
+
+### Variante B: Hetzner Cloud Server (nginx)
+1. `deploy/nginx.conf` nach `/etc/nginx/sites-available/landingpage` kopieren, `LP-DOMAIN.de` ersetzen, Site aktivieren.
+2. Zertifikat mit `certbot --nginx -d <domain>` einrichten, `nginx -t && systemctl reload nginx`.
+3. Dateien nach `/var/www/landingpage` laden (`deploy/deploy.sh`).
+
+### Hochladen per Skript
+```bash
+HETZNER_HOST=<host> HETZNER_USER=<user> HETZNER_PATH=<zielordner> HETZNER_PORT=222 ./deploy/deploy.sh
+```
+Port 222 gilt für Hetzner Webhosting, beim Cloud Server Port 22 (Standard).
+
+### Automatisches Deployment (GitHub Actions)
+`.github/workflows/deploy-hetzner.yml` lädt die Seite bei jedem Push auf `main` hoch, sobald im Repository diese Secrets hinterlegt sind: `HETZNER_SSH_KEY`, `HETZNER_HOST`, `HETZNER_USER`, `HETZNER_PATH` (optional die Variable `HETZNER_PORT`). Ohne Secrets wird der Schritt übersprungen.

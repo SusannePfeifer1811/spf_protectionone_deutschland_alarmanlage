@@ -1,0 +1,46 @@
+# Deployt die Landingpage bei jedem Push auf main per rsync/SSH auf Hetzner.
+# Benötigte Repository-Secrets: HETZNER_SSH_KEY (privater Schlüssel), HETZNER_HOST, HETZNER_USER, HETZNER_PATH
+# Optionale Repository-Variable: HETZNER_PORT (Hetzner Webhosting: 222)
+name: Deploy Landingpage (Hetzner)
+
+on:
+  push:
+    branches: [main]
+    paths: ['landingpage/**', 'deploy/**', '.github/workflows/deploy-hetzner.yml']
+  workflow_dispatch:
+
+concurrency: deploy-hetzner
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prüfen, ob Secrets hinterlegt sind
+        id: check
+        env:
+          KEY: ${{ secrets.HETZNER_SSH_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then echo "Keine Hetzner-Secrets hinterlegt, Deployment übersprungen."; echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: SSH einrichten
+        if: steps.check.outputs.skip != 'true'
+        env:
+          KEY: ${{ secrets.HETZNER_SSH_KEY }}
+          HOST: ${{ secrets.HETZNER_HOST }}
+          PORT: ${{ vars.HETZNER_PORT || '22' }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -p "$PORT" "$HOST" >> ~/.ssh/known_hosts
+          printf 'Host *\n  IdentityFile ~/.ssh/id_deploy\n' > ~/.ssh/config
+
+      - name: Hochladen
+        if: steps.check.outputs.skip != 'true'
+        env:
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+          HETZNER_PATH: ${{ secrets.HETZNER_PATH }}
+          HETZNER_PORT: ${{ vars.HETZNER_PORT || '22' }}
+        run: ./deploy/deploy.sh
