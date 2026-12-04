@@ -46,7 +46,7 @@ URL LP-URL und prüfe im Tag Assistant:
    die beiden Meta-Tags feuern NICHT.
 2. Klicke auf der Landingpage im Cookie-Banner auf „Alle akzeptieren“:
    Jetzt feuert „Meta - Pixel Basis“ genau einmal.
-3. Klicke auf den Button „Angebot anfordern“ im Kopfbereich:
+3. Klicke auf den Button „Angebot einholen“ im Kopfbereich:
    „GA4 - Event - cta_click“ und „Meta - CTA_Click“ feuern je einmal.
    Die Seite wechselt dabei im selben Tab zum Lead-Generator.
 Fasse mir die Ergebnisse in einer kurzen Liste zusammen.
