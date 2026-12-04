@@ -23,6 +23,7 @@ Primärblau #11568C (Headlines, Flächen), Rot #DD012D (Preis, CTA), Grau #767A7
 
 ## Lead-Generator und Tracking
 - Alle Angebots-CTAs verlinken auf den bestehenden WordPress-Lead-Generator: https://www.protectionone.de/angebot-einholen/
+- Die Lead-Generator-Links öffnen im gleichen Tab (Kundenvorgabe). Alle übrigen externen Links (Referenzen, Impressum, Datenschutz, AGB) öffnen in einem neuen Tab.
 - `gclid`, `gbraid`, `wbraid` und `utm_*` werden automatisch an diese Links angehängt.
 - dataLayer-Events: `lp_cta_leadgenerator` (cta = Position des Buttons), `lp_cta_click` (Telefon, Referenzen).
 - Die Conversion (`generate_lead`) fällt weiterhin auf der Danke-Seite des WordPress-Lead-Generators an.
