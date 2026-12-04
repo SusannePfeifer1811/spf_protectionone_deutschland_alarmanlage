@@ -57,7 +57,7 @@ Der Cookie-Banner ist in `index.html` eingebaut, ohne externen Anbieter.
 - **Consent Mode v2:** Standard ist „denied“ für `analytics_storage`, `ad_storage`, `ad_user_data` und `ad_personalization`. Nach der Auswahl folgt `gtag('consent','update', …)`.
 - **Kategorien:** Notwendig (immer aktiv), Statistik (GA4), Marketing (Meta-Pixel, Google Ads).
 - **Speicherung:** `localStorage` unter `po_consent_v1`, gültig 12 Monate. Danach erscheint der Banner erneut. Über „Cookie-Einstellungen“ im Seitenfuß lässt sich die Auswahl jederzeit ändern.
-- **GTM einbinden:** Im Head `window.PO_GTM_ID = 'GTM-XXXXXXX'` eintragen. Solange der Wert leer ist, wird kein Tracking geladen.
+- **GTM:** Das Standard-Snippet ist im `<head>` (direkt nach dem Consent-Default) und als `<noscript>` direkt nach `<body>` eingebaut. Vor dem Livegang an beiden Stellen `GTM-DEINEID` durch die echte Container-ID ersetzen.
 - **dataLayer-Event `consent_update`** mit `consent_statistics` (true/false), `consent_marketing` (true/false) und `consent_source` (`banner` oder `stored`).
 
 Einrichtung im GTM:

@@ -2,11 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="claude:viewport-fit-sides" content="cover">
-<title>Alarmanlage ab 99 €</title>
-<meta name="description" content="Alarmanlage mit 24h-Fernüberwachung und Live-Täteransprache für Ihr Unternehmen – ab 99 € zzgl. MwSt. im Monat für Gewerbeflächen bis 199 m². Ohne Investitionskosten. Jetzt Angebot einholen.">
-<meta name="robots" content="noindex, follow">
+<!-- Consent Mode v2 (Standard: abgelehnt) + gespeicherte Einwilligung, muss vor GTM stehen -->
 <script>
 /* Consent Mode v2: Standard = alles abgelehnt, bis eine Einwilligung vorliegt */
 window.dataLayer = window.dataLayer || [];
@@ -23,14 +19,19 @@ window.PO_CONSENT_MAX_AGE = 365 * 24 * 3600 * 1000;
     }
   } catch (e) {}
 })();
-/* Google Tag Manager: Container-ID eintragen (z. B. 'GTM-ABC1234'). Leer = kein Tracking wird geladen. */
-window.PO_GTM_ID = '';
-if (window.PO_GTM_ID) {
-  dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-  var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtm.js?id=' + window.PO_GTM_ID;
-  document.head.appendChild(g);
-}
 </script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-DEINEID');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Alarmanlage ab 99 €</title>
+<meta name="description" content="Alarmanlage mit 24h-Fernüberwachung und Live-Täteransprache für Ihr Unternehmen – ab 99 € zzgl. MwSt. im Monat für Gewerbeflächen bis 199 m². Ohne Investitionskosten. Jetzt Angebot einholen.">
+<meta name="robots" content="noindex, follow">
 <link rel="preload" href="assets/fonts/TitilliumWeb-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/TitilliumWeb-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -224,6 +225,10 @@ footer a{color:#fff;margin-right:16px}
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-DEINEID"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <header>
   <div class="wrap">
