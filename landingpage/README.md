@@ -58,10 +58,11 @@ Der Cookie-Banner ist in `index.html` eingebaut, ohne externen Anbieter.
 - **Consent Mode v2:** Standard ist „denied“ für `analytics_storage`, `ad_storage`, `ad_user_data` und `ad_personalization`. Nach der Auswahl folgt `gtag('consent','update', …)`.
 - **Kategorien:** Notwendig (immer aktiv), Statistik (GA4), Marketing (Meta-Pixel, Google Ads).
 - **Speicherung:** `localStorage` unter `po_consent_v1`, gültig 12 Monate. Danach erscheint der Banner erneut. Über „Cookie-Einstellungen“ im Seitenfuß lässt sich die Auswahl jederzeit ändern.
-- **GTM:** Das Standard-Snippet ist im `<head>` (direkt nach dem Consent-Default) und als `<noscript>` direkt nach `<body>` eingebaut (Container `GTM-TJ8DR7D3`).
+- **GTM nur nach Einwilligung:** Der Container `GTM-TJ8DR7D3` wird erst geladen, wenn „Statistik“ oder „Marketing“ erlaubt ist (Klick im Banner oder gespeicherte Einwilligung). Ohne Auswahl oder bei „Nur notwendige“ geht keine Anfrage an Google. Das GTM-Snippet steckt dafür in der Funktion `poLoadGTM()` im `<head>`. Es gibt bewusst kein `<noscript>`-iframe, weil es GTM ohne Einwilligung laden würde.
+- **Widerruf:** Wird eine erteilte Einwilligung über „Cookie-Einstellungen“ zurückgenommen, löscht die Seite die Cookies `_ga*`, `_gid`, `_gcl_*`, `_fbp` und `_fbc` und lädt neu, damit bereits geladene Skripte entfernt werden.
 - **dataLayer-Event `consent_update`** mit `consent_statistics` (true/false), `consent_marketing` (true/false) und `consent_source` (`banner` oder `stored`).
 
 Einrichtung im GTM:
-- GA4-Tag mit der integrierten Einwilligungsprüfung (Consent Mode) auslösen.
+- GA4-Tags nur mit Einwilligung `analytics_storage` auslösen (zusätzliche Einwilligungsprüfung im Tag).
 - Meta-Pixel nur auslösen, wenn `consent_marketing` = true ist (Trigger auf `consent_update`).
 - CTA-Klicks: Events `lp_cta_leadgenerator` und `lp_cta_click` mit dem Parameter `cta` an GA4 und an Meta (Custom Event) senden, Meta nur bei Marketing-Einwilligung.

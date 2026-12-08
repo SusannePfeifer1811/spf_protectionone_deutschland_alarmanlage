@@ -2,31 +2,37 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<!-- Consent Mode v2 (Standard: abgelehnt) + gespeicherte Einwilligung, muss vor GTM stehen -->
+<!-- Consent Mode v2 + Google Tag Manager: GTM wird erst NACH einer Einwilligung (Statistik oder Marketing) geladen -->
 <script>
 /* Consent Mode v2: Standard = alles abgelehnt, bis eine Einwilligung vorliegt */
 window.dataLayer = window.dataLayer || [];
 function gtag(){ dataLayer.push(arguments); }
-gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500 });
+gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted' });
 window.PO_CONSENT_KEY = 'po_consent_v1';
 window.PO_CONSENT_MAX_AGE = 365 * 24 * 3600 * 1000;
+/* Google Tag Manager (GTM-TJ8DR7D3): offizielles Snippet, aber nur per Aufruf nach Einwilligung, höchstens einmal pro Seitenaufruf */
+window.poLoadGTM = function () {
+  if (window.PO_GTM_LOADED) return;
+  window.PO_GTM_LOADED = true;
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-TJ8DR7D3');
+};
+/* Einwilligung anwenden: Consent Mode aktualisieren, GTM nur bei Einwilligung laden, danach Event für GTM */
+window.poApplyConsent = function (statistics, marketing, source) {
+  gtag('consent', 'update', { analytics_storage: statistics ? 'granted' : 'denied', ad_storage: marketing ? 'granted' : 'denied', ad_user_data: marketing ? 'granted' : 'denied', ad_personalization: marketing ? 'granted' : 'denied' });
+  if (statistics || marketing) window.poLoadGTM();
+  dataLayer.push({ event: 'consent_update', consent_statistics: !!statistics, consent_marketing: !!marketing, consent_source: source });
+};
 (function () {
   try {
     var c = JSON.parse(localStorage.getItem(window.PO_CONSENT_KEY) || 'null');
-    if (c && Date.now() - c.ts < window.PO_CONSENT_MAX_AGE) {
-      gtag('consent', 'update', { analytics_storage: c.statistics ? 'granted' : 'denied', ad_storage: c.marketing ? 'granted' : 'denied', ad_user_data: c.marketing ? 'granted' : 'denied', ad_personalization: c.marketing ? 'granted' : 'denied' });
-      dataLayer.push({ event: 'consent_update', consent_statistics: !!c.statistics, consent_marketing: !!c.marketing, consent_source: 'stored' });
-    }
+    if (c && Date.now() - c.ts < window.PO_CONSENT_MAX_AGE) window.poApplyConsent(!!c.statistics, !!c.marketing, 'stored');
   } catch (e) {}
 })();
 </script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TJ8DR7D3');</script>
-<!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Alarmanlage ab 99 €</title>
@@ -225,10 +231,6 @@ footer a{color:#fff;margin-right:16px}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TJ8DR7D3"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 
 <header>
   <div class="wrap">
@@ -530,7 +532,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script>
 {
-  /* Cookie-Banner: speichert die Auswahl, aktualisiert Consent Mode v2 und meldet sie an GTM (Event consent_update) */
+  /* Cookie-Banner: speichert die Auswahl; GTM wird erst nach Einwilligung geladen (window.poApplyConsent im <head>) */
   const box = document.getElementById('cc'), cats = document.getElementById('ccCats');
   const stat = document.getElementById('ccStat'), mkt = document.getElementById('ccMkt'), more = document.getElementById('ccMore');
   const read = () => { try { const c = JSON.parse(localStorage.getItem(window.PO_CONSENT_KEY) || 'null'); return c && Date.now() - c.ts < window.PO_CONSENT_MAX_AGE ? c : null; } catch (e) { return null; } };
@@ -540,12 +542,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     cats.hidden = !detail; more.textContent = detail ? 'Auswahl speichern' : 'Einstellungen';
     box.hidden = false; document.body.classList.add('cc-on');
   };
+  /* Beim Widerruf: Tracking-Cookies löschen und neu laden, damit bereits geladene Skripte (GTM, Pixel) verschwinden */
+  const clearCookies = () => {
+    const host = location.hostname.split('.'), domains = [''];
+    for (let i = 0; i < host.length - 1; i++) domains.push('; domain=.' + host.slice(i).join('.'));
+    document.cookie.split(';').map(x => x.split('=')[0].trim())
+      .filter(n => /^(_ga|_gid|_gat|_gcl_|_fbp|_fbc)/.test(n))
+      .forEach(n => domains.forEach(d => { document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d; }));
+  };
   const save = (statistics, marketing) => {
+    const prev = read();
     const c = { statistics, marketing, ts: Date.now(), v: 1 };
     try { localStorage.setItem(window.PO_CONSENT_KEY, JSON.stringify(c)); } catch (e) {}
-    gtag('consent', 'update', { analytics_storage: statistics ? 'granted' : 'denied', ad_storage: marketing ? 'granted' : 'denied', ad_user_data: marketing ? 'granted' : 'denied', ad_personalization: marketing ? 'granted' : 'denied' });
-    window.dataLayer.push({ event: 'consent_update', consent_statistics: statistics, consent_marketing: marketing, consent_source: 'banner' });
+    window.poApplyConsent(statistics, marketing, 'banner');
     box.hidden = true; document.body.classList.remove('cc-on');
+    const revoked = prev && ((prev.statistics && !statistics) || (prev.marketing && !marketing));
+    if (revoked) { clearCookies(); if (window.PO_GTM_LOADED) location.reload(); }
   };
   document.getElementById('ccAll').addEventListener('click', () => save(true, true));
   document.getElementById('ccDeny').addEventListener('click', () => save(false, false));
