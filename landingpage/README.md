@@ -26,7 +26,7 @@ Primärblau #11568C (Headlines, Flächen), Rot #DD012D (Preis, CTA), Grau #767A7
 - Die Lead-Generator-Links öffnen im gleichen Tab (Kundenvorgabe). Alle übrigen externen Links (Referenzen, Impressum, Datenschutz, AGB) öffnen in einem neuen Tab.
 - `gclid`, `gbraid`, `wbraid` und `utm_*` werden automatisch an diese Links angehängt.
 - dataLayer-Events: `lp_cta_leadgenerator` (cta = Position des Buttons), `lp_cta_click` (Telefon, Referenzen).
-- Die Conversion (`generate_lead`) fällt weiterhin auf der Danke-Seite des WordPress-Lead-Generators an.
+- Die Conversion fällt weiterhin auf dem WordPress-Lead-Generator an: Ziel/Conversion-Aktion „Protection One GA4 (web) Leadgenerator Angebot abgesendet“ (GA4-Property G-VBXK3Z5BPK, in Google Ads für PMax genutzt).
 
 ## Hosting auf Hetzner
 

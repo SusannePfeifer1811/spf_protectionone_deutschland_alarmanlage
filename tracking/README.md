@@ -29,8 +29,8 @@ Variablen: `DLV - cta`, `DLV - consent_marketing`, `DLV - consent_statistics`, `
 
 ## In GA4 ergänzen (Property G-VBXK3Z5BPK)
 - Benutzerdefinierte Dimensionen (Ereignisbereich) für `cta_position` und `cta_typ` anlegen, sonst erscheinen die Werte nicht in den Berichten.
-- `cta_click` nicht als Schlüsselereignis (Conversion) markieren: Die Conversion ist das Absenden des Lead-Generators auf www.protectionone.de.
+- `cta_click` nicht als Schlüsselereignis (Conversion) markieren: Die Conversion ist „Protection One GA4 (web) Leadgenerator Angebot abgesendet“ auf www.protectionone.de.
 
 ## Kampagnenparameter
-- Die Landingpage gibt `gclid`, `gbraid`, `wbraid` und `utm_*` der Anzeige unverändert an den Lead-Generator weiter. Dadurch ordnet die Hauptseite die Anfrage der Google-Ads-Kampagne zu (Conversion-Aktion „Lead-Generator abgesendet“).
+- Die Landingpage gibt `gclid`, `gbraid`, `wbraid` und `utm_*` der Anzeige unverändert an den Lead-Generator weiter. Dadurch ordnet die Hauptseite die Anfrage der Google-Ads-Kampagne zu (Conversion-Aktion „Protection One GA4 (web) Leadgenerator Angebot abgesendet“).
 - An die Links zum Lead-Generator keine eigenen UTM-Parameter anhängen: Sie würden in GA4 eine neue Sitzung starten und die Quelle „google / cpc“ überschreiben.
