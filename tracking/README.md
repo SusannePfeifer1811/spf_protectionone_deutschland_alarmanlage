@@ -1,6 +1,6 @@
 # Tracking: GTM-Container GTM-TJ8DR7D3
 
-- GA4-Mess-ID: `G-KGSW2YZS35`
+- GA4-Mess-ID: `G-VBXK3Z5BPK`, dieselbe Property wie www.protectionone.de. Landingpage und Lead-Generator laufen so als ein Funnel in einer Property; die Sitzung bleibt über beide Subdomains erhalten, da sich beide die GA4-Cookies auf protectionone.de teilen.
 - Meta-Pixel-ID: `210839563616483`
 - Import-Datei: `gtm-import-GTM-TJ8DR7D3.json`
 
@@ -27,6 +27,10 @@ Variablen: `DLV - cta`, `DLV - consent_marketing`, `DLV - consent_statistics`, `
    - CTA-Klick: `cta_click` in GA4 (DebugView) und `CTA_Click` in Meta (Events Manager → Test Events), jeweils einmal.
 4. Container veröffentlichen.
 
-## In GA4 ergänzen
+## In GA4 ergänzen (Property G-VBXK3Z5BPK)
 - Benutzerdefinierte Dimensionen (Ereignisbereich) für `cta_position` und `cta_typ` anlegen, sonst erscheinen die Werte nicht in den Berichten.
 - `cta_click` nicht als Schlüsselereignis (Conversion) markieren: Die Conversion ist das Absenden des Lead-Generators auf www.protectionone.de.
+
+## Kampagnenparameter
+- Die Landingpage gibt `gclid`, `gbraid`, `wbraid` und `utm_*` der Anzeige unverändert an den Lead-Generator weiter. Dadurch ordnet die Hauptseite die Anfrage der Google-Ads-Kampagne zu (Conversion-Aktion „Lead-Generator abgesendet“).
+- An die Links zum Lead-Generator keine eigenen UTM-Parameter anhängen: Sie würden in GA4 eine neue Sitzung starten und die Quelle „google / cpc“ überschreiben.
